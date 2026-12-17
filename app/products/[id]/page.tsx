@@ -9,12 +9,12 @@ export function generateStaticParams() {
   }));
 }
 
-export default function ProductPage({
+export default async function ProductPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const product = getProduct(params.id);
+  const { id } = await params;\n  const product = getProduct(id);
 
   if (!product) {
     notFound();
