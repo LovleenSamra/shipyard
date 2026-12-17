@@ -10,6 +10,7 @@ export default function Catalog({ products }: { products: Product[] }) {
   const [sort, setSort] = useState("featured");
   const [favorites, setFavorites] = useState<string[]>([]);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [favoritesLoaded, setFavoritesLoaded] = useState(false);
 
   useEffect(() => {
     try {
