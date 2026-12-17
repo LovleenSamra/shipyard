@@ -20,11 +20,13 @@ export default function Catalog({ products }: { products: Product[] }) {
         if (Array.isArray(parsed) && parsed.every((item) => typeof item === "string")) setFavorites(parsed);
       }
     } catch (error) { console.error("Could not load favorites:", error); }
+    setFavoritesLoaded(true);
   }, []);
   useEffect(() => {
+    if (!favoritesLoaded) return;
     try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites)); }
     catch (error) { console.error("Could not save favorites:", error); }
-  }, [favorites]);
+  }, [favorites, favoritesLoaded]);
 
   const categories = useMemo(() => ["All", ...Array.from(new Set(products.map((p) => p.category)))], [products]);
   const visibleProducts = useMemo(() => {
